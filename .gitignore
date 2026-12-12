@@ -6,3 +6,6 @@ results.csv
 results.json
 plate*.csv
 *_qc_results.*
+
+# accuracy harness output
+tests/accuracy_out/
