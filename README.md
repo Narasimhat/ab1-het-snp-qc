@@ -232,6 +232,8 @@ Missing Phred scores (older ABI 310 files carry none) are handled: the quality f
 
 This repo ships a [`SKILL.md`](SKILL.md) so an AI coding/assistant agent can run the QC for you from plain-language requests. **Everything runs 100% locally on your computer**: the tool makes no network calls, needs no external Python packages for the core QC, and your private lab `.ab1` traces never get uploaded to a cloud server.
 
+![Local AI + ab1-het-snp-qc workflow](ai_workflow_diagram.png)
+
 ### Install the skill
 
 Clone the repo first:
