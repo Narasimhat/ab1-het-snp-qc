@@ -1,0 +1,2 @@
+# Optional: only needed for the PNG report. The core CLI uses the standard library only.
+matplotlib>=3.5
