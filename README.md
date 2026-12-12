@@ -228,6 +228,39 @@ The PNG shows, for the WT and every clone, the **edit-locus chromatogram** (inte
 
 Missing Phred scores (older ABI 310 files carry none) are handled: the quality filters are skipped and the run says so through `Q0` in the anchor table, so review those anchors by eye.
 
+## Use locally with AI agents (Claude Code, Codex, Gemini CLI, Grok, Cursor)
+
+This repo ships a [`SKILL.md`](SKILL.md) so an AI coding/assistant agent can run the QC for you from plain-language requests. **Everything runs 100% locally on your computer**: the tool makes no network calls, needs no external Python packages for the core QC, and your private lab `.ab1` traces never get uploaded to a cloud server.
+
+### Install the skill
+
+Clone the repo first:
+
+```bash
+git clone https://github.com/Narasimhat/ab1-het-snp-qc && cd ab1-het-snp-qc
+```
+
+Then place `SKILL.md` where your agent looks for skills (a symlink keeps it in sync with the repo):
+
+| Agent | Where to put it |
+|---|---|
+| **Claude Code** | `mkdir -p ~/.claude/skills/ab1-het-snp-qc && ln -s "$PWD/SKILL.md" ~/.claude/skills/ab1-het-snp-qc/SKILL.md` (or per project: `.claude/skills/ab1-het-snp-qc/`) |
+| **Codex CLI** | `mkdir -p ~/.codex/skills/ab1-het-snp-qc && ln -s "$PWD/SKILL.md" ~/.codex/skills/ab1-het-snp-qc/SKILL.md` (or `.agents/skills/ab1-het-snp-qc/`) |
+| **Gemini CLI** | `mkdir -p .gemini/skills/ab1-het-snp-qc && cp SKILL.md .gemini/skills/ab1-het-snp-qc/`, or reference `SKILL.md` from your `GEMINI.md` |
+| **Cursor / Grok / any local agent** | `mkdir -p .cursor/skills/ab1-het-snp-qc && cp SKILL.md .cursor/skills/ab1-het-snp-qc/`, or simply point the agent at `SKILL.md` inside the cloned repo ("follow `SKILL.md` in this folder") |
+
+Skill folders differ between tools and versions; if yours does not load the skill automatically, tell the agent to read `SKILL.md` before running the analysis.
+
+### Example prompts
+
+> Screen all `.ab1` files in `./apoe_plate1/` against `wt.ab1` with gRNA `CGATGACCTGCAGAAGCGCC` and donor `GCCGATGATCTGCAGAAGTGCCTGGCAGTG`, flag any suspected allelic dropout, and export a CSV + chromatogram PNG.
+
+> Check the clones in `./myd88_ko/` against `myd88_wt.ab1` with gRNA `TCCTGCCTGGCACCTGTGTC` (KO, no donor). Which clones look like a large deletion or a mixed/heterozygous edit?
+
+> Run the het-SNP dropout QC on `clones/*.ab1` vs `parental.ab1`, excluding WT bases 220-260. List any near-miss het-SNP candidates and tell me which clones are FLAG or WARN.
+
+The agent runs `het_snp_qc.py` on your machine, reads the exit code and report, and summarises the verdicts, caveats and output files for you.
+
 ## Limitations & best practices
 
 **What this can catch**
